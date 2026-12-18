@@ -44,6 +44,15 @@ figure.light{background:#020408;height:166px}figure.light img{position:absolute;
 figure.light:after,figure.light:before{display:none}
 @media(max-width:705px){figure.light{height:124px}}
 @media(min-width:1060px){header{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;text-align:left;align-items:center}#ship{grid-row:1/3;height:170px}header p{margin:8px 0}}
+
+.aparte{grid-column:1/-1;margin-top:24px;border-top:1px dashed #ffceb592;padding:30px 0 12px;display:flex;align-items:center;justify-content:center;gap:24px;text-align:left}
+.aparte svg{width:min(32vw,185px);flex:none}
+.aparte h2{margin:0 0 14px;color:#ffb1cc;font-size:clamp(23px,6vw,32px);letter-spacing:-.025em}
+.aparte h3{font:italic 30px Georgia;margin:0 0 6px}
+.aparte p{max-width:360px;font-size:15px;text-wrap:balance;color:#eee4ff}
+.aparte a{display:inline-flex;background:#ffdae6;color:#351942;border:1px solid #ffdbaa;padding:8px 23px;margin-top:16px}
+.aparte a:focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:590px){.aparte{flex-direction:column;text-align:center;gap:12px}.aparte svg{width:140px}}
 </style>
 <main>
 <header>
@@ -110,7 +119,14 @@ figure.light:after,figure.light:before{display:none}
 <button hidden title="Copiar enlace" aria-label="Copiar enlace · Donde se dobla la luz"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M5 16Q3 16 3 14V5Q3 3 5 3H14Q16 3 16 5"/></svg></button>
 <output role="status"></output><input hidden readonly aria-label="Enlace para copiar">
 </article>
-</main><footer>Hecho por Emmanuel</footer>
+<section class="aparte" aria-labelledby="aparte">
+<svg aria-hidden="true" viewBox="0 0 200 162"><defs><path id="hoja" d="M0 11 C-38 -13 -9 -26 0 -12 C12 -29 35 -10 0 11"/></defs>
+<circle cx="101" cy="80" r="76" fill="#241748"/><path fill="#ffdfaa" d="M157 20a21 21 0 1 0 21 29 23 23 0 0 1-21-29M31 55l3 9 8 3-8 2-3 9-2-9-8-2 8-3M171 86l2 7 7 2-7 2-2 7-2-7-7-2 7-2"/>
+<ellipse cx="100" cy="141" rx="69" ry="5" fill="#ab77cc"/>
+<path d="M68 141Q113 130 89 94L57 73Q90 88 96 92L100 53L106 94L139 68Q132 86 109 103Q106 132 133 141" fill="#ffbb93"/>
+<use href="#hoja" transform="translate(56 76) rotate(-29) scale(1.0)" fill="#ec537f"/><use href="#hoja" transform="translate(72 57) rotate(8) scale(0.974)" fill="#ff8ca8"/><use href="#hoja" transform="translate(93 53) rotate(-13) scale(0.948)" fill="#e04978"/><use href="#hoja" transform="translate(111 54) rotate(24) scale(0.922)" fill="#ffb0bf"/><use href="#hoja" transform="translate(138 59) rotate(3) scale(0.896)" fill="#f6769b"/><use href="#hoja" transform="translate(145 79) rotate(-18) scale(0.87)" fill="#ec537f"/><use href="#hoja" transform="translate(122 73) rotate(19) scale(0.844)" fill="#ff8ca8"/><use href="#hoja" transform="translate(99 78) rotate(-2) scale(0.8180000000000001)" fill="#e04978"/><use href="#hoja" transform="translate(76 81) rotate(-23) scale(0.792)" fill="#ffb0bf"/><use href="#hoja" transform="translate(82 40) rotate(14) scale(0.766)" fill="#f6769b"/><use href="#hoja" transform="translate(117 39) rotate(-7) scale(0.74)" fill="#ec537f"/><use href="#hoja" transform="translate(98 62) rotate(-28) scale(0.714)" fill="#ff8ca8"/><use href="#hoja" transform="translate(62 65) rotate(9) scale(0.688)" fill="#e04978"/><use href="#hoja" transform="translate(137 66) rotate(-12) scale(0.662)" fill="#ffb0bf"/><use href="#hoja" transform="translate(110 87) rotate(25) scale(0.636)" fill="#f6769b"/><use href="#hoja" transform="translate(85 88) rotate(4) scale(0.6100000000000001)" fill="#ec537f"/></svg><div><h2 id="aparte">Una dedicatoria aparte</h2>
+<h3>Árbol de corazones</h3><p>Una historia personal en su versión original. La comparto aquí solo para leerla.</p>
+<a href="https://jesus-diaz-1.github.io/arbol-de-corazones/">Visitar el árbol</a></div></section></main><footer>Hecho por Emmanuel</footer>
 <script>
 for(const card of document.querySelectorAll('article')){
  const button=card.querySelector('button'), status=card.querySelector('output'),field=card.querySelector('input');

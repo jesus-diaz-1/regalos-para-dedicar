@@ -1,0 +1,60 @@
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Una noche de Navidad</title>
+<style>
+body{margin:0;background:#08142b;color:#ffedc8;text-align:center;font:15px system-ui}canvas{position:fixed;inset:0;touch-action:none;width:100%;height:100%;cursor:pointer}header,nav,footer{position:fixed;width:100%;pointer-events:none}header{top:5%}h1,h2{font:italic clamp(30px,6vw,54px) Georgia;margin:8px}nav{bottom:7%;left:50%;transform:translateX(-50%);max-width:480px}button{pointer-events:auto;border:1px solid #ffe3ae80;background:#122944ed;color:white;border-radius:24px;padding:12px 15px;margin:3px;font:inherit;cursor:pointer}button:last-child{background:#ffdfa4;color:#302239}footer{bottom:1%;right:3%;text-align:right;font-size:12px;color:#fff}dialog{background:#fff4de;color:#472d29;border:0;border-radius:22px;width:min(78%,380px);padding:24px;font:19px/1.45 Georgia}dialog::backdrop{background:#041225af}p{white-space:pre-line}
+</style><canvas></canvas><header>✦　25 DE DICIEMBRE　✦<h1>Feliz Navidad</h1><span>Desliza para mirar alrededor</span></header>
+<nav><button>Encender árbol</button><button>Acariciar a Boli</button><br><button>Acariciar a Luna</button><button>Regalos</button><button>Carta</button></nav><footer>Hecho por Emmanuel</footer>
+<dialog><h2></h2><p></p><button>Cerrar</button></dialog>
+<script>
+const q=s=>document.querySelector(s),c=q('canvas'),g=c.getContext('2d'),d=q('dialog'),motion=!matchMedia('(prefers-reduced-motion: reduce)').matches,B=document.querySelectorAll('nav button'),R=Math.random,S=Math.sin,C=Math.cos
+let w,h,k,a=0,t=0,on=0,n=0,pet=[0,0,0],hits=[],drag
+function act(i){
+if(!i){on=on%3+1;B[0].textContent='Cambiar adornos';q('span').textContent='✦ Qué bonito se ve así ✦';return}
+if(i<3){pet[i]=t+2;q('span').textContent=i==1?'Boli ya te dio la patita ♡':'Luna quiere otra caricia ♡';return}
+if(i==3)i=5+n++%2
+q('h2').textContent=['Para ti','Un ratito de paz','Dos huellitas'][i-4]
+q('p').textContent=[`Pensé en qué regalarte esta Navidad y se me ocurrió hacerte un lugar donde pudiera nevar sin que te diera frío.
+
+Ojalá esta noche haya risas en tu mesa, que tus papás y tus hermanos estén bien y que siempre encuentren tiempo para sentarse juntos a platicar.
+
+Para ti deseo un año bonito, con días tranquilos y muchas razones para sonreír. Y para Boli y su mamá Luna, paseos largos y un montón de caricias.
+
+Me dio mucho gusto hacer esto pensando en ti. Feliz Navidad.
+
+Emmanuel`,'Que estos días puedas dormir hasta tarde, repetir postre y dejar para mañana lo que no tenga prisa.','Una caricia detrás de las orejas para Boli y otra para Luna. Y si alguno pide otra, esa también va de mi parte.'][i-4]
+q('dialog button').textContent=i==5?'Abrir otro regalo':i==6?'Leer la carta':'Volver al bosque'
+q('dialog button').onclick=()=>{d.close();if(i!=4)act(i==5?6:4)}
+d.showModal()}
+B.forEach((b,i)=>b.onclick=()=>act(i))
+onresize=()=>{w=innerWidth;h=innerHeight;k=Math.min(w/7,h/11);let r=Math.min(devicePixelRatio,2);c.width=w*r;c.height=h*r;g.scale(r,r)};onresize()
+c.onpointerdown=e=>{drag=[e.clientX,a];c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(drag)a=Math.max(-.42,Math.min(.42,drag[1]+(e.clientX-drag[0])/w))}
+c.onpointerup=e=>{if(drag&&Math.abs(e.clientX-drag[0])<7){let m=hits.find(([x,y,r])=>Math.hypot(x-e.clientX,y-e.clientY)<r);if(m)act(m[3])}drag=null}
+let snow=Array.from({length:180},()=>[R(),R(),R()*2+.4])
+function draw(time){
+t=motion?time/1000:0;hits=[]
+let bg=g.createLinearGradient(0,0,0,h);['#060d26','#346384','#f4cdac','#b0d3eb','#254367','#081530'].forEach((v,i)=>bg.addColorStop([0,.39,.53,.54,.74,1][i],v));g.fillStyle=bg;g.fillRect(0,0,w,h)
+function oval(x,y,r,b,f){g.fillStyle=f;g.beginPath();g.ellipse(x,y,r,b,0,0,7);g.fill()}
+function poly(f,...p){g.fillStyle=f;g.beginPath();for(let i=0;i<p.length;i+=2)g.lineTo(p[i],p[i+1]);g.fill()}
+oval(w*.77,h*.26,23,23,'#fff3cf')
+let list=[]
+function obj(x,y,z,fn){let Z=z*C(a)-x*S(a),s=k*10/(10-Z);list.push([Z,()=>{g.save();g.translate(w/2+s*(x*C(a)+z*S(a)),h*.52+s*(1.36-y));g.scale(s,s);fn(s);g.restore()}])}
+function hit(i,r,y=0){let m=g.getTransform(),u=m.a;hits.unshift([m.e/u*argumentsScale,m.f/u*argumentsScale+y*argumentsScale,r*argumentsScale,i])}
+for(let j=-32;j<=32;j++)obj(j*.7,0,-5+C(j*8)*2,()=>{let H=2+S(j*34);poly('#15354c',-.95,0,0,-H,.95,0);poly('#b5d3eb',-.4,-H*.6,0,-H,.4,-H*.6)})
+obj(2.6,0,-3,()=>{g.fillStyle='#673d34';g.fillRect(-1.4,-1.6,2.8,1.6);poly('#442633',-1.8,-1.5,0,-3,1.8,-1.5);poly('white',-2,-1.5,0,-3.3,2,-1.5,1.5,-1.5,0,-2.9,-1.5,-1.5);g.shadowBlur=18;g.shadowColor='orange';g.fillStyle='#ffcf72';for(let x of [-1,.45])g.fillRect(x,-1.2,.52,.7)})
+let argumentsScale
+obj(-.42,0,0,s=>{argumentsScale=s;hit(0,1.4,-2);for(let j=0;j<5;j++){let r=1.54-j*.25,y=-.3-j*.68;poly('#124c46',-r,y,0,y-1.5,r,y);poly('#207260',-r,y,0,y-1.5,-.25,y);oval(0,y,r,.14,'#0a403d')}})
+for(let j=0;j<95;j++){let y=.36+j*.039,r=1.51-y*.32,b=j*.31;obj(-.42+r*S(b),y,r*C(b),()=>{g.shadowBlur=on?14:0;g.shadowColor='gold';oval(0,0,j%4?.04:.098,j%4?.04:.098,on?(j%4?'#fff5aa':['','#ff525e','#73deff','#ffa3df'][on]):'#e4ad65')})}
+obj(-.42,4.34,0,()=>{g.font='.8px serif';g.fillStyle='#ffe488';g.shadowBlur=20;g.shadowColor='gold';g.fillText('★',-.36,.25)})
+for(let i of [-1,1]){
+obj(i*.49,0,1,s=>{argumentsScale=s;hit(i<0?5:6,.42,-.3);g.fillStyle=i<0?'#c63254':'#166781';g.fillRect(-.37,-.62,.74,.62);g.fillStyle='#ffd684';g.fillRect(-.07,-.68,.14,.68);g.fillRect(-.39,-.54,.78,.1)})
+obj(i*1.73,0,1.35,s=>{argumentsScale=s;let id=i<0?1:2,f=id==1?'#303342':'#86838a',happy=pet[id]>t;hit(id,.76,-.62);oval(0,0,.64,.11,'#28446166');if(happy){g.translate(0,-.16*Math.abs(S(t*10)));g.fillStyle='#ff5873';g.font='.5px serif';g.fillText('♥',-.21,-1.47)}
+oval(.39+.12*S(t*(happy?20:4)),-.54,.095,.3,f);oval(0,-.46,.36,.41,f);for(let x of [-.21,.21]){oval(x,happy&&x<0?-.47:-.15,.14,.17,f);oval(x*1.77,-1,.16,.3,'#262634')}
+oval(0,-.69,.36,.09,id==1?'#dc3651':'#159888');oval(0,-1,.45,.4,f)
+for(let j=0;j<36;j++){let x=.39*C(j),y=-1+.34*S(j);poly(j%4?f:'#afb0b3',x-.09,y,x+.09,y,x*1.16,y+(id==1?.18:.08)*S(17*j))}
+oval(0,-.86,.26,.17,'#c1b9ae');oval(0,-.93,.116,.08,'black');for(let x of [-.18,.18]){oval(x,-1.09,.076,.084,'black');oval(x+.02,-1.12,.025,.025,'white')}})}
+list.sort((a,b)=>a[0]-b[0]).forEach(v=>v[1]())
+for(let [x,y,r] of snow)oval((x*w+12*S(t+x*9)+w)%w,(y*h+t*r*19)%h,r,r,'#ffffffaa')
+}
+function loop(ms){draw(ms);if(motion)setTimeout(()=>requestAnimationFrame(loop),30)}loop(0)
+if(!motion){setInterval(()=>draw(0),200)}
+</script></html>
